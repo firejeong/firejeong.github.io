@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — Han Yujeong</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --blue: #0093F8; --blue-dk: #006fc2; --blue-lt: #e6f4ff;
+  --white: #ffffff; --black: #0a0a0a;
+  --surface: #f4f9ff; --surface2: #e6f4ff;
+  --border: rgba(0,147,248,0.15); --border-s: rgba(0,147,248,0.4);
+  --text: #0a1929; --muted: #4a7aaa; --dim: #aac8e8; --radius: 4px;
+}
+html { scroll-behavior: smooth; }
+body { background: var(--blue-lt); color: var(--text); font-family: 'DM Sans', sans-serif; font-weight: 300; line-height: 1.6; min-height: 100vh; }
+header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 0 52px; height: 60px; background: var(--blue); border-bottom: 2px solid var(--blue-dk); }
+.logo { font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: var(--white); }
+.header-contact { display: flex; gap: 28px; align-items: center; }
+.header-contact span { font-family: 'DM Mono', monospace; font-size: 11px; color: rgba(255,255,255,0.8); letter-spacing: 0.05em; }
+.hero { padding: 120px 52px 64px; background: var(--blue); border-bottom: 3px solid var(--blue-dk); display: flex; align-items: flex-end; justify-content: space-between; gap: 48px; flex-wrap: wrap; }
+.hero-label { font-family: 'DM Sans', sans-serif; font-size: 26px; font-weight: 700; letter-spacing: 0.02em; color: rgba(255,255,255,0.9); margin-bottom: 48px; display: flex; align-items: center; }
+.hero-label::before { display: none; }
+h1 { font-size: clamp(40px, 6vw, 80px); font-weight: 800; line-height: 1.2; letter-spacing: -0.03em; margin-bottom: 20px; margin-top: 0; color: var(--white); }
+h1 em { font-style: italic; font-weight: 300; color: rgba(255,255,255,0.5); display: block; }
+.hero-desc { font-size: 13px; color: rgba(255,255,255,0.75); max-width: 440px; line-height: 1.9; }
+.hero-desc strong { color: var(--white); font-weight: 600; }
+.hero-count { text-align: right; flex-shrink: 0; }
+.hero-count .num { font-family: 'DM Mono', monospace; font-size: clamp(48px,8vw,100px); font-weight: 800; line-height: 1; letter-spacing: -0.04em; color: rgba(255,255,255,0.18); }
+.hero-count .num-label { font-family: 'DM Mono', monospace; font-size: 10px; color: rgba(255,255,255,0.5); letter-spacing: 0.12em; margin-top: 6px; text-transform: uppercase; }
+.section-tabs { display: flex; border-bottom: 1px solid var(--border-s); padding: 0 52px; background: var(--white); position: sticky; top: 0; z-index: 90; box-shadow: 0 1px 12px rgba(0,147,248,0.08); }
+.section-tab { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: var(--muted); background: none; border: none; border-bottom: 2px solid transparent; padding: 16px 20px; cursor: pointer; transition: all 0.2s; text-transform: uppercase; margin-bottom: -1px; }
+.section-tab:hover { color: var(--blue); }
+.section-tab.active { color: var(--blue); border-bottom-color: var(--blue); }
+.filter-bar { padding: 14px 52px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; border-bottom: 1px solid var(--border); background: var(--surface); }
+.filter-btn { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: var(--muted); background: none; border: 1px solid var(--border-s); padding: 5px 14px; border-radius: 100px; cursor: pointer; transition: all 0.2s; text-transform: uppercase; }
+.filter-btn:hover { color: var(--blue); border-color: var(--blue); }
+.filter-btn.active { background: var(--blue); color: var(--white); border-color: var(--blue); }
+.grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 1px; background: var(--border-s); }
+.card { background: var(--white); cursor: pointer; display: flex; flex-direction: column; transition: background 0.2s; }
+.card:hover { background: var(--blue-lt); }
+.card:hover .thumb img { transform: scale(1.04); }
+.card:hover .card-overlay { opacity: 1; }
+.thumb { position: relative; aspect-ratio: 16/9; overflow: hidden; background: #cce4ff; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s cubic-bezier(0.25,0.46,0.45,0.94); }
+.card-overlay { position: absolute; inset: 0; background: rgba(0,147,248,0.3); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s; }
+.play-circle { width: 48px; height: 48px; border: 2px solid var(--white); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.play-circle svg { margin-left: 3px; }
+.card-body { padding: 18px 20px 22px; flex: 1; border-top: 1px solid var(--border); }
+.card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.card-tag { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.1em; color: var(--blue); text-transform: uppercase; }
+.card-num { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--dim); }
+.card-title { font-size: 15px; font-weight: 500; line-height: 1.4; margin-bottom: 6px; color: var(--text); }
+.card-desc { font-size: 12px; color: var(--muted); line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.shorts-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; background: var(--border-s); }
+.short-card { background: var(--white); cursor: pointer; display: flex; flex-direction: column; transition: background 0.2s; }
+.short-card:hover { background: var(--blue-lt); }
+.short-card:hover .sthumb img { transform: scale(1.04); }
+.short-card:hover .card-overlay { opacity: 1; }
+.sthumb { position: relative; aspect-ratio: 9/16; overflow: hidden; background: #cce4ff; }
+.sthumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s cubic-bezier(0.25,0.46,0.45,0.94); }
+.short-card .card-body { padding: 14px 16px 18px; }
+.design-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 1px; background: var(--border-s); }
+.design-card { background: var(--white); display: flex; flex-direction: column; cursor: pointer; transition: background 0.2s; }
+.design-card:hover { background: var(--blue-lt); }
+.design-card:hover .design-thumb img { transform: scale(1.04); }
+.design-card:hover .card-overlay { opacity: 1; }
+.design-thumb { position: relative; aspect-ratio: 16/9; overflow: hidden; background: #cce4ff; }
+.design-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s cubic-bezier(0.25,0.46,0.45,0.94); }
+.design-thumb .img-count-badge { position: absolute; bottom: 8px; right: 10px; background: var(--blue); color: var(--white); font-family: 'DM Mono', monospace; font-size: 10px; padding: 3px 8px; border-radius: 3px; letter-spacing: 0.06em; }
+.design-card .card-body { padding: 16px 20px 20px; border-top: 1px solid var(--border); }
+.d-modal-backdrop { display:none; position:fixed; inset:0; z-index:500; background:rgba(0,10,30,0.7); backdrop-filter:blur(6px); overflow-y:auto; }
+.d-modal-backdrop.open { display:block; }
+.d-modal { max-width:860px; margin:48px auto 80px; background:var(--white); border:2px solid var(--blue); border-radius:4px; overflow:hidden; }
+.d-modal-header { display:flex; align-items:flex-start; justify-content:space-between; gap:20px; padding:24px 28px 20px; border-bottom:1px solid var(--border-s); background:var(--blue); }
+.d-modal-header-left .d-modal-tag { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:0.1em; color:rgba(255,255,255,0.7); text-transform:uppercase; margin-bottom:6px; }
+.d-modal-header-left .d-modal-title { font-size:22px; font-weight:700; color:var(--white); margin-bottom:10px; }
+.d-modal-header-left .d-modal-desc { font-size:13px; color:rgba(255,255,255,0.82); line-height:1.75; max-width:560px; }
+.d-modal-link { display:inline-flex; align-items:center; gap:8px; margin-top:14px; font-family:'DM Mono',monospace; font-size:10px; letter-spacing:0.08em; color:var(--blue); border:none; padding:8px 16px; cursor:pointer; background:var(--white); transition:all 0.2s; text-decoration:none; border-radius:100px; font-weight:500; }
+.d-modal-link:hover { background:var(--blue-lt); }
+.d-modal-close { flex-shrink:0; width:32px; height:32px; background:rgba(255,255,255,0.2); border:1px solid rgba(255,255,255,0.4); color:var(--white); cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:16px; transition:all 0.2s; border-radius:50%; }
+.d-modal-close:hover { background:rgba(255,255,255,0.35); }
+.d-modal-images img { width:100%; display:block; border-top:1px solid var(--border); }
+footer { padding: 36px 52px; display: flex; align-items: center; justify-content: space-between; background: var(--black); border-top: 3px solid var(--blue); }
+.foot-name { font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: var(--white); }
+.foot-copy { font-family: 'DM Mono', monospace; font-size: 11px; color: rgba(255,255,255,0.4); }
+.grid-empty { grid-column: 1/-1; display: flex; align-items: center; justify-content: center; min-height: 260px; font-family: 'DM Mono', monospace; font-size: 12px; color: var(--muted); letter-spacing: 0.06em; }
+@media (max-width: 768px) {
+  header { padding: 0 20px; } .hero { padding: 90px 20px 48px; gap: 28px; } .filter-bar { padding: 12px 20px; }
+  .section-tabs { padding: 0 20px; } .grid { grid-template-columns: 1fr; }
+  .shorts-grid { grid-template-columns: repeat(2,1fr); } .design-grid { grid-template-columns: 1fr; }
+  footer { padding: 28px 20px; flex-direction: column; gap: 8px; align-items: flex-start; }
+}
+@media (max-width: 480px) { .grid { grid-template-columns: 1fr; } .shorts-grid { grid-template-columns: repeat(2,1fr); } .header-contact { display: none; } }
+</style>
+</head>
+<body>
+<header>
+  <span class="logo">MOTION GRAPHIC / PORTFOLIO</span>
+  <div class="header-contact"><span>+82) 10 8010 9812</span><span>1_yuj@naver.com</span></div>
+</header>
+<div class="hero">
+  <div>
+    <div class="hero-label">걔의 포트폴리오</div>
+    <h1>한유정<br><em>Han Yujeong</em></h1>
+  </div>
+  <div class="hero-count"><div class="num" id="heroNum"></div><div class="num-label">WORKS</div></div>
+</div>
+<div class="section-tabs">
+  <button class="section-tab active" id="stVideo"  onclick="switchSection('video')">Video</button>
+  <button class="section-tab"        id="stShorts" onclick="switchSection('shorts')">Shorts</button>
+  <button class="section-tab"        id="stDesign" onclick="switchSection('design')">Design</button>
+</div>
+<div class="filter-bar" id="filterBar"></div>
+<div id="videoSection"><div class="grid" id="videoGrid"></div></div>
+<div id="shortsSection" style="display:none"><div class="shorts-grid" id="shortsGrid"></div></div>
+<div id="designSection" style="display:none"><div class="design-grid" id="designGrid"></div></div>
+<div class="d-modal-backdrop" id="dModalBackdrop" onclick="closeDModal(event)">
+  <div class="d-modal" id="dModal">
+    <div class="d-modal-header">
+      <div class="d-modal-header-left">
+        <div class="d-modal-tag" id="dModalTag"></div>
+        <div class="d-modal-title" id="dModalTitle"></div>
+        <div class="d-modal-desc" id="dModalDesc"></div>
+        <a class="d-modal-link" id="dModalLink" target="_blank" style="display:none">링크 ↗</a>
+      </div>
+      <button class="d-modal-close" onclick="closeDModal()">✕</button>
+    </div>
+    <div class="d-modal-images" id="dModalImages"></div>
+  </div>
+</div>
+<footer><span class="foot-name">Han Yujeong</span><span class="foot-copy">&copy; 2026</span></footer>
+<script>
+var VIDEOS=[{"title":"[7대죄] 7주년 레전드 페스티벌 : PERFECT 7 업데이트 소개","ytId":"K3FvtHzbDtQ","desc":"2026.05 / 디자인, 모션, 사운드 담당 / 엔드카드 제외 / *생성형 AI 사용(Midjourney, Gemini, ChatGPT) / 1920*1080px","tag":"Game","thumb":""},{"title":"[7대죄] 글로벌 6주년 페스티벌 업데이트 ⛓️ 악몽 살로스 등장","ytId":"iUQJsCzJz5w","desc":"2026.02 / 디자인, 모션, 사운드 담당 / 엔드카드 제외 / *생성형 AI 사용(Midjourney, Gemini, ChatGPT) / 1920*1080px","tag":"Game","thumb":""},{"title":"[7대죄] 가장 뜨거운 콜라보🔥『7대죄』 X 『불꽃 소방대』 업데이트!","ytId":"NxFL4YJXPSs","desc":"2026.01 / 디자인, 모션, 사운드 담당 / 엔드카드 제외 / *생성형 AI 사용(Midjourney, Gemini, ChatGPT) / 1920*1080px","tag":"Game","thumb":""},{"title":"[7대죄] New Year 페스티벌 2026 2부: 초월자 반 등장!","ytId":"SMjY2hwYs2I","desc":"2026.01 / 디자인, 모션, 사운드 담당 / *생성형 AI 사용(Midjourney, Gemini, ChatGPT) / 1920*1080px","tag":"Game","thumb":""},{"title":"『7대죄 x 어둠의 실력자가 되고 싶어서!』 신규 콜라보, 드디어 등장!","ytId":"0DaGHogzHHs","desc":"2025.04 / 디자인, 모션, 사운드 담당 / 엔드카드 제외 / *생성형 AI 사용(Midjourney, Gemini, ChatGPT) / 1920*1080px","tag":"Game","thumb":""},{"title":"【공식】[세븐나이츠 리버스] 공식 음원 '언젠가 그리울 7번째 계절' Full.ver 공개","ytId":"P7ANoiu6tNs","desc":"2025.11 / 디자인, 모션 담당 / *생성형 AI 사용(ChatGPT) / 1920*1080px","tag":"Game","thumb":""},{"title":"[신의 탑: 새로운 세계] 🎉2주년 기념🎉 메인 PV 공개! | 공식 PV","ytId":"ozCl1J4sZM4","desc":"2025.07 / 디자인, 모션, 사운드 담당 /  *생성형 AI 사용(Midjourney, Gemini, ChatGPT) / 1920*1080px","tag":"Game","thumb":""},{"title":"[신의 탑: 새로운 세계] X 홀로라이브 콜라보 메인PV 👾💀 ｜공식 PV","ytId":"xANxMSM3Ku4","desc":"2025.04 / 디자인, 모션, 사운드 담당 / 1920*1080px","tag":"Game","thumb":""},{"title":"[신의 탑: 새로운 세계] x [입학용병] 콜라보 업데이트! 공식 PV","ytId":"Q0CMoKIismo","desc":"2024.11 / 디자인, 모션, 사운드 담당 / 엔드카드 제외 / *생성형 AI 사용(Firefly, ChatGPT) / 1920*1080px","tag":"Game","thumb":""},{"title":"[나 혼자만 레벨업: ARISE] 헌터 오리진 스토리: 성진아","ytId":"zBVucJQ3c0M","desc":"2025.08 / 연출, 모션, 사운드 담당 / 엔드카드 제외 / *생성형 AI 사용(ChatGPT) / 1920*1080px","tag":"Game","thumb":""},{"title":"[RF ONLINE NEXT]的「CM筆記」第1篇！📺","ytId":"W3vFM6lHgqo","desc":"2025.10 / 컷편집, 모션, 사운드 담당. KR버전과 유사한 디자인 소스 제작 / 엔드카드 제외 / 1920*1080px","tag":"Game","thumb":""},{"title":"[광전사 키우기] 한마바키 콜라보 UA","ytId":"kDxDFi8_z5U","desc":"2023.10 / 스토리보드, 디자인, 모션, 사운드 담당 / 엔드카드 제외 / 1920*1080px","tag":"Game","thumb":""}];
+var SHORTS=[{"title":"[세나키] 던전밥 D-3 EVENT","url":"https://www.instagram.com/reel/DAzpxvqIJSV/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==","cover":"images/img_01.jpg","desc":"2024.10 / 드로잉, 모션, 사운드 담당 / *생성형 AI 사용(Firefly, ChatGPT)  / 1080*1920px","tag":"Game"},{"title":"[KOF AFK] 도트퀴즈 1탄 이오리","url":"https://www.facebook.com/share/v/18zCo5wYUb/","cover":"images/img_02.jpg","desc":"2024.11 / 템플릿 디자인, 모션, 사운드 담당 /  1080*1920px","tag":"Game"},{"title":"[마구마구 모바일] LG 팬이라면 바로 반응오는 노래","url":"https://www.instagram.com/reel/DR_UXqDkdEp/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==","cover":"images/img_03.jpg","desc":"2025.12 / 템플릿 디자인, 모션 담당 / *생성형 AI 사용(Midjourney, ChatGPT)  / 1080*1920px","tag":"Game"},{"title":"[마구마구 모바일] 커리어하이 선수카드 6차 출시 라인업","url":"https://www.instagram.com/reel/DUP1WjVEZAx/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==","cover":"images/img_04.jpg","desc":"2026.02 / 템플릿 디자인, 모션, 사운드 담당 *생성형 AI 사용(Midjourney, ChatGPT)  / 1080*1920px","tag":"Game"}];
+var DESIGNS=[{"title":"LUCKY HAPPY ENJOY","tag":"Exhibition","link":"https://youtu.be/dRJOP9XOJao","desc":"2022.11 반려동물을 캐릭터로 제작해 인형뽑기를 컨셉으로 한 생일카페 전시 디자인","images":["images/img_05.jpg","images/img_06.jpg","images/img_07.jpg","images/img_08.jpg","images/img_09.jpg","images/img_10.jpg"]},{"title":"[국립민속박물관] 장승 솟대 조사 대작전","tag":"Online exhibition","link":"https://efw.nfm.go.kr/jangseung/","desc":"2022.12 / 2인 작업 / 포스터 및 전체 디자인","images":["images/img_11.png","images/img_12.jpg","images/img_13.jpg"]},{"title":"[국립민속박물관] 삼척맹방리상엿집","tag":"Online exhibition","link":"https://efw.nfm.go.kr/sangyeotzip/","desc":"2022.12 / 2인 작업 / 포스터 및 전체 디자인","images":["images/img_14.png","images/img_15.jpg","images/img_16.jpg"]}];
+var curSection="video", curFilter="all";
+var DEFAULT_COVER="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='320'%3E%3Crect width='180' height='320' fill='%23f0f0ee'/%3E%3Ccircle cx='90' cy='160' r='28' fill='none' stroke='%23ccc' stroke-width='1.5'/%3E%3Cpolygon points='82,150 82,170 102,160' fill='%23ccc'/%3E%3C/svg%3E";
+function getThumb(id){ return "https://img.youtube.com/vi/"+id+"/maxresdefault.jpg"; }
+function switchSection(sec){
+  curSection=sec; curFilter="all";
+  ["video","shorts","design"].forEach(function(t){
+    var cap=t.charAt(0).toUpperCase()+t.slice(1);
+    document.getElementById("st"+cap).classList.toggle("active",t===sec);
+    document.getElementById(t+"Section").style.display=t===sec?"":"none";
+  });
+  renderFilters(); renderGrid();
+}
+function renderFilters(){
+  var data=curSection==="video"?VIDEOS:curSection==="shorts"?SHORTS:DESIGNS;
+  var tags=["all"].concat(data.map(function(v){return v.tag;}).filter(function(t,i,a){return t&&a.indexOf(t)===i;}));
+  document.getElementById("filterBar").innerHTML=tags.map(function(t){
+    return "<button class=\"filter-btn"+(t===curFilter?" active":"")+"\" onclick=\"setFilter('"+t+"')\">"+(t==="all"?"All":t)+"</button>";
+  }).join("");
+}
+function setFilter(t){curFilter=t;renderFilters();renderGrid();}
+function renderGrid(){
+  var total=VIDEOS.length+SHORTS.length+DESIGNS.length;
+  document.getElementById("heroNum").textContent=total||"0";
+  if(curSection==="video"){
+    var data=curFilter==="all"?VIDEOS:VIDEOS.filter(function(v){return v.tag===curFilter;});
+    document.getElementById("videoGrid").innerHTML=data.length===0
+      ?"<div class=\"grid-empty\">등록된 영상이 없습니다.</div>"
+      :data.map(function(v){
+          var idx=VIDEOS.indexOf(v);
+          var thumbSrc=v.thumb?v.thumb:getThumb(v.ytId);
+          return "<div class=\"card\" onclick=\"window.open('https://www.youtube.com/watch?v="+v.ytId+"','_blank')\">"+
+            "<div class=\"thumb\"><img src=\""+thumbSrc+"\" loading=\"lazy\" onerror=\"this.src='https://img.youtube.com/vi/"+v.ytId+"/hqdefault.jpg'\">"+
+            "<div class=\"card-overlay\"><div class=\"play-circle\"><svg width=\"12\" height=\"14\" viewBox=\"0 0 12 14\" fill=\"white\"><path d=\"M1 1l10 6-10 6V1z\"/></svg></div></div></div>"+
+            "<div class=\"card-body\"><div class=\"card-top\"><span class=\"card-tag\">"+(v.tag||"Video")+"</span><span class=\"card-num\">"+String(idx+1).padStart(2,"0")+"</span></div>"+
+            "<div class=\"card-title\">"+v.title+"</div><div class=\"card-desc\">"+(v.desc||"")+"</div></div></div>";
+        }).join("");
+  } else if(curSection==="shorts"){
+    var data=curFilter==="all"?SHORTS:SHORTS.filter(function(s){return s.tag===curFilter;});
+    document.getElementById("shortsGrid").innerHTML=data.length===0
+      ?"<div class=\"grid-empty\">등록된 쇼츠가 없습니다.</div>"
+      :data.map(function(s){
+          var idx=SHORTS.indexOf(s);
+          var thumb=s.cover||DEFAULT_COVER;
+          return "<div class=\"short-card\" onclick=\"window.open('"+s.url+"','_blank')\">"+
+            "<div class=\"sthumb\"><img src=\""+thumb+"\" loading=\"lazy\">"+
+            "<div class=\"card-overlay\"><div class=\"play-circle\"><svg width=\"10\" height=\"12\" viewBox=\"0 0 12 14\" fill=\"white\"><path d=\"M1 1l10 6-10 6V1z\"/></svg></div></div></div>"+
+            "<div class=\"card-body\"><div class=\"card-top\"><span class=\"card-tag\">"+(s.tag||"Shorts")+"</span><span class=\"card-num\">"+String(idx+1).padStart(2,"0")+"</span></div>"+
+            "<div class=\"card-title\">"+s.title+"</div><div class=\"card-desc\">"+(s.desc||"")+"</div></div></div>";
+        }).join("");
+  } else {
+    var data=curFilter==="all"?DESIGNS:DESIGNS.filter(function(d){return d.tag===curFilter;});
+    document.getElementById("designGrid").innerHTML=data.length===0
+      ?"<div class=\"grid-empty\">등록된 디자인이 없습니다.</div>"
+      :data.map(function(d){
+          var idx=DESIGNS.indexOf(d);
+          var imgs=d.images||[];
+          var firstImg=imgs.length?("<img src=\""+imgs[0]+"\" loading=\"lazy\">"):"<div style=\"width:100%;aspect-ratio:16/9;background:#111\"></div>";
+          var badge=imgs.length>1?"<div class=\"img-count-badge\">"+imgs.length+" 장</div>":"";
+          return "<div class=\"design-card\" onclick=\"openDModal("+idx+")\">"+
+            "<div class=\"design-thumb\">"+firstImg+badge+
+            "<div class=\"card-overlay\"><div class=\"play-circle\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"white\" stroke-width=\"1.5\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"7\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\"/></svg></div></div></div>"+
+            "<div class=\"card-body\"><div class=\"card-top\"><span class=\"card-tag\">"+(d.tag||"Design")+"</span><span class=\"card-num\">"+String(idx+1).padStart(2,"0")+"</span></div>"+
+            "<div class=\"card-title\">"+d.title+"</div><div class=\"card-desc\">"+(d.desc||"")+"</div></div></div>";
+        }).join("");
+  }
+}
+function openDModal(idx){
+  var d=DESIGNS[idx];
+  document.getElementById("dModalTag").textContent=(d.tag||"Design")+" · "+String(idx+1).padStart(2,"0");
+  document.getElementById("dModalTitle").textContent=d.title;
+  document.getElementById("dModalDesc").textContent=d.desc||"";
+  var linkEl=document.getElementById("dModalLink");
+  if(d.link){ linkEl.href=d.link; linkEl.style.display="inline-flex"; } else { linkEl.style.display="none"; }
+  var imgs=d.images||[];
+  document.getElementById("dModalImages").innerHTML=imgs.map(function(url){ return "<img src=\""+url+"\" loading=\"lazy\">"; }).join("");
+  var backdrop=document.getElementById("dModalBackdrop");
+  backdrop.classList.add("open");
+  backdrop.scrollTop=0;
+  document.body.style.overflow="hidden";
+}
+function closeDModal(e){
+  if(e&&e.target!==document.getElementById("dModalBackdrop"))return;
+  document.getElementById("dModalBackdrop").classList.remove("open");
+  document.body.style.overflow="";
+}
+document.addEventListener("keydown",function(e){ if(e.key==="Escape"){ document.getElementById("dModalBackdrop").classList.remove("open"); document.body.style.overflow=""; } });
+renderFilters(); renderGrid();
+</script>
+</body>
+</html>
